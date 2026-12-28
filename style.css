@@ -17,3 +17,7 @@ body {
     color: inherit;
     text-decoration: none;
 }
+
+.option { display: block; width: 100%; margin: 8px 0; padding: 10px; }
+.correct { background: #c8f7c5; }
+.wrong { background: #f7c5c5; }
