@@ -1,5 +1,6 @@
 let current = 0;
 let score = 0;
+let toRevise = [];
 
 const questionText = document.getElementById("question");
 const optionsBox = document.getElementById("options");
@@ -21,17 +22,38 @@ function showQuestion() {
 }
 
 function checkAnswer(index) {
-  const correct = questions[current].answer;
+  const q = questions[current];
   const buttons = optionsBox.querySelectorAll("button");
   buttons.forEach(function (b) { b.disabled = true; });
-  buttons[correct].classList.add("correct");
+  buttons[q.answer].classList.add("correct");
 
-  if (index === correct) {
+  if (index === q.answer) {
     score++;
   } else {
     buttons[index].classList.add("wrong");
+    if (q.tip) { toRevise.push(q.tip); }
   }
   nextButton.disabled = false;
+}
+
+function showResult() {
+  questionText.textContent = "You scored " + score + " out of " + questions.length;
+  optionsBox.innerHTML = "";
+
+  if (score === questions.length) {
+    optionsBox.textContent = "Well done! Try the next topic.";
+  } else {
+    const heading = document.createElement("h2");
+    heading.textContent = "What to revise";
+    const list = document.createElement("ul");
+    toRevise.forEach(function (tip) {
+      const item = document.createElement("li");
+      item.textContent = tip;
+      list.appendChild(item);
+    });
+    optionsBox.append(heading, list);
+  }
+  nextButton.textContent = "Try again";
 }
 
 nextButton.onclick = function () {
@@ -43,9 +65,7 @@ nextButton.onclick = function () {
   if (current < questions.length) {
     showQuestion();
   } else {
-    questionText.textContent = "You scored " + score + " out of " + questions.length;
-    optionsBox.innerHTML = "";
-    nextButton.textContent = "Try again";
+    showResult();
   }
 };
 
